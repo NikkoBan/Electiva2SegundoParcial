@@ -1,0 +1,48 @@
+name: Ansible Docker Lab
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "ansible-lab/**"
+      - ".github/workflows/ansible-lab.yml"
+  workflow_dispatch:
+
+jobs:
+  ansible-lab:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ansible-lab
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Install Ansible and Docker SDK
+        run: |
+          python -m pip install ansible docker
+          ansible-galaxy collection install community.docker
+
+      - name: Start Ubuntu containers
+        run: docker compose up -d
+
+      - name: Install Python in both containers
+        run: |
+          docker exec -u root server1 bash -c "apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y python3"
+          docker exec -u root server2 bash -c "apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y python3"
+
+      - name: Verify Ansible connectivity
+        run: ansible docker -i inventory.ini -m ansible.builtin.ping
+
+      - name: Run Ansible playbook
+        run: ansible-playbook -i inventory.ini playbook.yml
+
+      - name: Stop Ubuntu containers
+        if: always()
+        run: docker compose down
