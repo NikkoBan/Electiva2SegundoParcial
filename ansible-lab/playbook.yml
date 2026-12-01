@@ -5,7 +5,7 @@
   tasks:
     - name: Show hostname and operating system
       ansible.builtin.debug:
-        msg: "Host: {{ ansible_hostname }} | OS: {{ ansible_distribution }} {{ ansible_distribution_version }}"
+        msg: "Host: {{ ansible_facts.hostname }} | OS: {{ ansible_facts.distribution }} {{ ansible_facts.distribution_version }}"
 
     - name: Create the demo directory
       ansible.builtin.file:
@@ -16,7 +16,7 @@
     - name: Write server information
       ansible.builtin.copy:
         dest: /tmp/ansible-demo/info.txt
-        content: "Servidor: {{ ansible_hostname }}\nSistema operativo: {{ ansible_distribution }} {{ ansible_distribution_version }}\n"
+        content: "Servidor: {{ ansible_facts.hostname }}\nSistema operativo: {{ ansible_facts.distribution }} {{ ansible_facts.distribution_version }}\n"
         mode: "0644"
 
     - name: Create demo subdirectories
@@ -31,5 +31,5 @@
 
     - name: Confirm Ubuntu server
       ansible.builtin.debug:
-        msg: "{{ ansible_hostname }} ejecuta Ubuntu."
-      when: ansible_distribution == "Ubuntu"
+        msg: "{{ ansible_facts.hostname }} ejecuta Ubuntu."
+      when: ansible_facts.distribution == "Ubuntu"
