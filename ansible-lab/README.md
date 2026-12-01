@@ -47,7 +47,7 @@ ansible-playbook -i inventory.ini playbook.yml
 El playbook muestra el hostname y la distribucion, crea `info.txt` y los tres subdirectorios en ambos servidores, e imprime el mensaje de Ubuntu solo cuando aplica.
 
 ## Ejecucion verificada
-El laboratorio tambien se ejecuta automaticamente en GitHub Actions al subir cambios a `main`. [Ver ejecucion exitosa del playbook](https://github.com/NikkoBan/Electiva2SegundoParcial/actions/runs/46745310916).
+El laboratorio tambien se ejecuta automaticamente en GitHub Actions al subir cambios a `main`. [Ver ejecucion exitosa del playbook](https://github.com/NikkoBan/Electiva2SegundoParcial/actions/runs/46745721908).
 
 ## Captura de la ejecucion
 La salida real del playbook se encuentra en el enlace de GitHub Actions de arriba. Si se requiere una imagen adjunta en esta carpeta, guarda una captura de esa salida como `ansible-playbook.png` y enlazala aqui:
