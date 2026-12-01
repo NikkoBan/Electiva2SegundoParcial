@@ -1,0 +1,35 @@
+---
+- name: Configure the Docker Ubuntu servers
+  hosts: docker
+  gather_facts: true
+  tasks:
+    - name: Show hostname and operating system
+      ansible.builtin.debug:
+        msg: "Host: {{ ansible_hostname }} | OS: {{ ansible_distribution }} {{ ansible_distribution_version }}"
+
+    - name: Create the demo directory
+      ansible.builtin.file:
+        path: /tmp/ansible-demo
+        state: directory
+        mode: "0755"
+
+    - name: Write server information
+      ansible.builtin.copy:
+        dest: /tmp/ansible-demo/info.txt
+        content: "Servidor: {{ ansible_hostname }}\nSistema operativo: {{ ansible_distribution }} {{ ansible_distribution_version }}\n"
+        mode: "0644"
+
+    - name: Create demo subdirectories
+      ansible.builtin.file:
+        path: "/tmp/ansible-demo/{{ item }}"
+        state: directory
+        mode: "0755"
+      loop:
+        - logs
+        - backup
+        - config
+
+    - name: Confirm Ubuntu server
+      ansible.builtin.debug:
+        msg: "{{ ansible_hostname }} ejecuta Ubuntu."
+      when: ansible_distribution == "Ubuntu"
