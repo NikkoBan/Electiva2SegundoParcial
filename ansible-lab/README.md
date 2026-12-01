@@ -11,7 +11,7 @@ Administrar dos contenedores Ubuntu con Ansible para consultar su hostname y sis
 Instala las dependencias de Ansible en el equipo de control:
 
 ```bash
-python3 -m pip install docker
+python3 -m pip install ansible docker
 ansible-galaxy collection install community.docker
 ```
 
@@ -46,10 +46,13 @@ ansible-playbook -i inventory.ini playbook.yml
 
 El playbook muestra el hostname y la distribucion, crea `info.txt` y los tres subdirectorios en ambos servidores, e imprime el mensaje de Ubuntu solo cuando aplica.
 
-## Captura de la ejecucion
-Pendiente: agrega aqui una captura real de la terminal mostrando la ejecucion exitosa de `ansible-playbook` (por ejemplo, guarda la imagen como `ansible-playbook.png` dentro de esta carpeta y enlazala abajo).
+## Ejecucion verificada
+El laboratorio tambien se ejecuta automaticamente en GitHub Actions al subir cambios a `main`. [Ver ejecucion exitosa del playbook](https://github.com/NikkoBan/Electiva2SegundoParcial/actions/runs/46745310916).
 
-<!-- Reemplaza esta nota con: ![Ejecucion exitosa](ansible-playbook.png) -->
+## Captura de la ejecucion
+La salida real del playbook se encuentra en el enlace de GitHub Actions de arriba. Si se requiere una imagen adjunta en esta carpeta, guarda una captura de esa salida como `ansible-playbook.png` y enlazala aqui:
+
+<!-- ![Ejecucion exitosa](ansible-playbook.png) -->
 
 ## Detener los contenedores
 
